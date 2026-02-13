@@ -1,0 +1,26 @@
+{% extends 'gestion/base.html' %}
+
+{% block title %}Confirmer la suppression{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">Confirmer la suppression</h3>
+            </div>
+            <div class="card-body">
+                <p>Êtes-vous sûr de vouloir supprimer {{ type }} <strong>"{{ objet }}"</strong> ?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                        <a href="{% if type == 'catégorie' %}{% url 'liste_categories' %}{% else %}{% url 'liste_produits' %}{% endif %}"
+                            class="btn btn-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
